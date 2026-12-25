@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platinum Jubilee Registration</title>
+  <meta name="description" content="Alumni registration for the Platinum Jubilee celebration." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <a href="index.html" class="active">Register</a>
+      <a href="attendees.html">Who's Coming</a>
+      <a href="summary.html">Summary</a>
+    </nav>
+    <div class="hero-badge">75</div>
+    <h1 data-bind="EVENT_TITLE">Platinum Jubilee Celebration</h1>
+    <p class="school" data-bind="SCHOOL_NAME"></p>
+    <p class="tagline" data-bind="TAGLINE"></p>
+    <p class="event-meta" id="eventMeta" hidden></p>
+  </header>
+
+  <main class="container">
+    <div id="configWarning" class="alert alert-warn" hidden>
+      The registration backend is not configured yet. Set <code>APPS_SCRIPT_URL</code> in <code>config.js</code>.
+    </div>
+
+    <div id="closedNotice" class="alert alert-info" hidden>
+      Registrations are now closed. Thank you for your interest!
+    </div>
+
+    <section id="formCard" class="card">
+      <h2>Alumni Registration</h2>
+      <p class="muted">Fields marked <span class="req">*</span> are required.</p>
+
+      <form id="regForm" novalidate>
+        <!-- Honeypot: hidden from humans, bots tend to fill it -->
+        <div class="hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text" required minlength="2" maxlength="100" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="nickName">Nick Name used by friends in school</label>
+            <input id="nickName" name="nickName" type="text" maxlength="50" />
+          </div>
+
+          <div class="field">
+            <label for="batchYear">Batch (Passing Year) <span class="req">*</span></label>
+            <select id="batchYear" name="batchYear" required>
+              <option value="">Select year</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="section">Section <span class="req">*</span></label>
+            <select id="section" name="section" required>
+              <option value="">Select section</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="whatsapp">Contact Number (WhatsApp) <span class="req">*</span></label>
+            <input id="whatsapp" name="whatsapp" type="tel" required inputmode="tel"
+                   pattern="^\+?[0-9\s\-]{10,16}$" placeholder="e.g. 9876543210" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" required maxlength="120" autocomplete="email"
+                   placeholder="Confirmation will be sent here" />
+          </div>
+
+          <div class="field full">
+            <label for="address">Present Address <span class="req">*</span></label>
+            <textarea id="address" name="address" rows="3" required maxlength="500" autocomplete="street-address"></textarea>
+          </div>
+
+          <fieldset class="field">
+            <legend>Food Preference <span class="req">*</span></legend>
+            <div class="choices" id="foodChoices"></div>
+          </fieldset>
+
+          <div class="field">
+            <label for="tshirtSize">T-Shirt Size <span class="req">*</span></label>
+            <select id="tshirtSize" name="tshirtSize" required>
+              <option value="">Select size</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="photo">Your Photo <span class="muted">(optional, JPG/PNG, max 10 MB)</span></label>
+            <div class="photo-row">
+              <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" />
+              <img id="photoPreview" class="photo-preview" alt="Photo preview" hidden />
+            </div>
+          </div>
+
+          <div class="field full">
+            <label class="checkbox">
+              <input type="checkbox" id="showPublic" name="showPublic" checked />
+              Show my name, nick name, batch and section in the public "Who's Coming" list
+            </label>
+          </div>
+        </div>
+
+        <div id="formError" class="alert alert-error" role="alert" hidden></div>
+
+        <button type="submit" id="submitBtn" class="btn">Register</button>
+      </form>
+    </section>
+
+    <section id="successCard" class="card success" hidden>
+      <div class="tick">✓</div>
+      <h2>Registration Successful!</h2>
+      <p>Your Registration ID is</p>
+      <p class="reg-id" id="regId"></p>
+      <p class="muted" id="emailNote"></p>
+      <div class="actions">
+        <a href="attendees.html" class="btn btn-outline">See Who's Coming</a>
+        <button type="button" class="btn" id="anotherBtn">Register Another Person</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span data-bind="SCHOOL_NAME"></span> · Platinum Jubilee
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

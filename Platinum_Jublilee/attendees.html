@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who's Coming · Platinum Jubilee</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero hero-small">
+    <nav class="nav">
+      <a href="index.html">Register</a>
+      <a href="attendees.html" class="active">Who's Coming</a>
+      <a href="summary.html">Summary</a>
+    </nav>
+    <h1>Who's Coming</h1>
+    <p class="school" data-bind="SCHOOL_NAME"></p>
+  </header>
+
+  <main class="container">
+    <div id="configWarning" class="alert alert-warn" hidden>
+      The registration backend is not configured yet. Set <code>APPS_SCRIPT_URL</code> in <code>config.js</code>.
+    </div>
+
+    <section class="card">
+      <div class="stats" id="stats" hidden>
+        <div><strong id="totalCount">0</strong><span>Registered</span></div>
+        <div><strong id="batchCount">0</strong><span>Batches</span></div>
+      </div>
+
+      <input type="search" id="search" class="search" placeholder="Search by name, nick name or batch…" />
+
+      <p id="status" class="muted center">Loading…</p>
+      <div id="batches"></div>
+      <p class="muted small center">Only alumni who chose to be listed publicly are shown. The list refreshes every few minutes.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span data-bind="SCHOOL_NAME"></span> · Platinum Jubilee
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="attendees.js"></script>
+</body>
+</html>
